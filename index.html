@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hillary Eland - Dev Portfolio</title>
+    
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+
+    <style>
+        /* ==================================================== */
+        /* START: FULL CSS STYLES */
+        /* ==================================================== */
+        :root {
+            --color-bg: #121212;
+            --color-surface: #1E1E1E;
+            --color-sidebar: #191919;
+            --color-accent: #00ffc8; /* Hillary's Neon Cyan */
+            --color-text-high: #E0E0E0;
+            --color-text-medium: #A0A0A0;
+            --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.4);
+            --font-stack: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --sidebar-width: 250px;
+        }
+
+        body {
+            font-family: var(--font-stack);
+            background-color: var(--color-bg);
+            color: var(--color-text-high);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        #app-wrapper {
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .sidebar {
+            background-color: var(--color-sidebar);
+            padding: 20px 0;
+            box-shadow: var(--shadow-subtle);
+            overflow-y: auto;
+        }
+
+        .profile-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 10px 20px 10px;
+            border-bottom: 1px solid var(--color-surface);
+            margin-bottom: 20px;
+        }
+
+        .profile-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--color-accent);
+            margin-bottom: 10px;
+        }
+        
+        .menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu-item a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--color-text-medium);
+            transition: background-color 0.2s, color 0.2s;
+            font-size: 0.95em;
+        }
+
+        .menu-item a:hover {
+            background-color: var(--color-surface);
+            color: var(--color-text-high);
+        }
+
+        .menu-item a.active {
+            background-color: rgba(0, 255, 200, 0.1); /* Neon accent background */
+            color: var(--color-accent);
+            border-left: 4px solid var(--color-accent);
+            padding-left: 16px;
+        }
+
+        .main-content {
+            background-color: var(--color-bg);
+            padding: 0;
+            overflow-y: auto;
+        }
+
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: var(--color-surface);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 500;
+        }
+
+        .search-bar input {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 20px;
+            background-color: var(--color-sidebar);
+            color: var(--color-text-high);
+            width: 300px;
+        }
+
+        .content-area {
+            padding: 30px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .app-card {
+            background-color: var(--color-surface);
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: var(--shadow-subtle);
+            transition: transform 0.3s;
+            overflow: hidden;
+            border: 1px solid rgba(0, 255, 200, 0.1);
+        }
+        
+        .app-card h3 {
+            color: var(--color-accent);
+            margin-top: 0;
+        }
+
+        .app-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px rgba(0, 255, 200, 0.3), 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        
+        .small-button {
+            padding: 8px 15px;
+            background-color: var(--color-accent);
+            color: var(--color-bg);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 900px) {
+            #app-wrapper {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr;
+            }
+            .sidebar {
+                display: none;
+            }
+            .header-bar {
+                justify-content: space-between;
+                gap: 10px;
+            }
+            .search-bar input {
+                width: 100%;
+            }
+        }
+        /* ==================================================== */
+        /* END: FULL CSS STYLES */
+        /* ==================================================== */
+    </style>
+</head>
+<body>
+
+    <div id="app-wrapper">
+        <aside class="sidebar">
+            <div class="profile-card">
+                <img src="myself potraz new.jpg" alt="Hillary Eland Profile" class="profile-img">
+                <h3 style="margin: 5px 0 0; color: var(--color-text-high);">Hillary Eland</h3>
+                <p style="margin: 0; font-size: 0.9em; color: var(--color-text-medium);">
+                    Full-Stack Developer
+                </p>
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <a href="mailto:your.email@example.com" class="small-button" style="background-color: var(--color-text-medium); color: var(--color-bg);">Email</a>
+                    <a href="#contact" onclick="navigate('contact')" class="small-button">Contact</a>
+                </div>
+            </div>
+
+            <ul class="menu-list">
+                <li class="menu-item"><a href="#home" class="nav-link active" id="link-home" onclick="navigate('home')">🚀 Dashboard</a></li>
+                <li class="menu-item"><a href="#projects" class="nav-link" id="link-projects" onclick="navigate('projects')">📂 Projects</a></li>
+                <li class="menu-item"><a href="#about" class="nav-link" id="link-about" onclick="navigate('about')">👤 About Me</a></li>
+                <li class="menu-item"><a href="#skills" class="nav-link" id="link-skills" onclick="navigate('skills')">💻 Skills</a></li>
+                <li class="menu-item"><a href="#contact" class="nav-link" id="link-contact" onclick="navigate('contact')">💬 Connect</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="header-bar">
+                <h1 style="font-size: 1.2em; color: var(--color-accent); margin: 0;">Hillary Eland DEV</h1>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search projects or technologies...">
+                </div>
+            </div>
+
+            <section id="home" class="page-content active content-area">
+                <h2 style="margin-top: 0;">Welcome to My Development Hub</h2>
+                <p style="font-size: 1.1em; color: var(--color-text-medium);">Specializing in high-performance, responsive Single-Page Applications (SPAs) and modern UI/UX design.</p>
+                
+                <div class="content-grid" style="margin-top: 30px;">
+                    <div class="app-card">
+                        <h3>Progressive Web App</h3>
+                        <p style="color: var(--color-text-medium); font-size: 0.9em;">This hub is installable on your phone's home screen for an offline, fullscreen experience.</p>
+                        <a href="#projects" onclick="navigate('projects')" class="small-button">Explore Projects</a>
+                    </div>
+
+                    <div class="app-card">
+                        <h3>Core Competency</h3>
+                        <p style="color: var(--color-text-medium); font-size: 0.9em;">Expert in Vanilla JavaScript, modern CSS Grid/Flexbox, and efficient SPA routing.</p>
+                        <a href="#skills" onclick="navigate('skills')" class="small-button">View Full Skillset</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects" class="page-content content-area">
+                <h2>Featured Projects</h2>
+                <div class="content-grid">
+                    <div class="app-card">
+                        <img src="featured-image backgroung.jpg" alt="Project Image" class="card-image">
+                        <h3>Project: Core SPA Router</h3>
+                        <p>A lightweight routing engine built from scratch for blazing fast, no-reload page transitions.</p>
+                        <a href="#" class="small-button">View GitHub</a>
+                    </div>
+                    <div class="app-card">
+                        <img src="featured-image backgroung.jpg" alt="Project Image" class="card-image">
+                        <h3>Project: Neon UI System</h3>
+                        <p>A full CSS design system based on the futuristic dark mode with custom glow and shadow effects.</p>
+                        <a href="#" class="small-button">View Demo</a>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="about" class="page-content content-area">
+                <h2>About Hillary Eland</h2>
+                <p>I focus on creating high-quality, maintainable code that delivers exceptional user experiences. My philosophy is to build apps that are as beautiful as they are functional, always prioritizing performance and accessibility.</p>
+            </section>
+
+            <section id="skills" class="page-content content-area">
+                <h2>Technical Expertise</h2>
+                <div class="content-grid">
+                    <div class="app-card">
+                        <h3>Frontend</h3>
+                        <ul>
+                            <li>HTML5 / CSS3 / JavaScript (ES6+)</li>
+                            <li>SPA Architecture & Routing</li>
+                            <li>Responsive & Mobile-First Design</li>
+                        </ul>
+                    </div>
+                    <div class="app-card">
+                        <h3>Backend & Tools</h3>
+                        <ul>
+                            <li>Node.js / Express (Basic)</li>
+                            <li>Git/GitHub/Version Control</li>
+                            <li>Deployment (Netlify/Vercel)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="contact" class="page-content content-area">
+                <h2>Let's Collaborate</h2>
+                <p>I'm available for new opportunities. Feel free to reach out via:</p>
+                <p><strong>Email:</strong> your.email@example.com</p>
+                <p><strong>LinkedIn:</strong> [Your LinkedIn URL]</p>
+                <p><strong>GitHub:</strong> [Your GitHub URL]</p>
+            </section>
+            
+        </main>
+    </div>
+    <script>
+        // PWA Service Worker Registration
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', () => {
+            // Service worker registers the /service-worker.js file for caching/offline mode
+            navigator.serviceWorker.register('/service-worker.js')
+              .then(registration => {
+                console.log('Hillary PWA registered successfully!', registration.scope);
+              })
+              .catch(registrationError => {
+                console.error('Hillary PWA registration failed: ', registrationError);
+              });
+          });
+        }
+        
+        // SPA Navigation Logic
+        function navigate(pageId) {
+            // Hide all content sections
+            document.querySelectorAll('.page-content').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show the target section
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Update active navigation link styling
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeLink = document.getElementById('link-' + pageId);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+
+            // Update URL hash for sharing and history without a full page reload
+            history.pushState(null, '', '#' + pageId);
+        }
+
+        // Initial load and history handler
+        window.onload = function() {
+            // Check for initial hash (e.g., /#projects) or default to 'home'
+            const initialHash = window.location.hash.substring(1) || 'home';
+            navigate(initialHash);
+
+            // Handle back/forward button presses
+            window.addEventListener('popstate', () => {
+                const newHash = window.location.hash.substring(1) || 'home';
+                navigate(newHash);
+            });
+        };
+    </script>
+    </body>
+</html>
